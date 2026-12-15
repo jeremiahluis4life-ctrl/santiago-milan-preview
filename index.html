@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>De Santiago Milan Hotel &amp; Suites · Festac Town, Lagos</title>
+<meta name="description" content="76 rooms and suites, an outdoor pool, spa, rooftop lounge and a restaurant on the Festac Access Road, Lagos. Independently owned since 2016.">
+<meta name="theme-color" content="#0c121c">
+<link rel="icon" href="img/logo.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="img/hero-1600.webp" imagesrcset="img/hero-960.webp 960w, img/hero-1600.webp 1600w, img/hero-2400.webp 2400w" imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..700&display=swap">
+<style>
+:root{
+  --night:#0c121c; --night-2:#141c2a; --ivory:#f4efe6; --paper:#fbf8f2;
+  --ink:#16130f; --muted:#5e574d; --line:rgba(22,19,15,.12);
+  --brass:#d6a65a; --brass-deep:#a8782f; --on-dark:#f3ece0; --on-dark-mute:rgba(243,236,224,.68);
+  --serif:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif; --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  /* type scale: 4 sizes only */
+  --t-display:clamp(42px,6.2vw,92px); --t-h2:clamp(30px,3.7vw,54px); --t-body:16.5px; --t-small:13px;
+  --pad:clamp(20px,6vw,96px); --radius:18px;
+  --out:cubic-bezier(.16,1,.3,1); --ease:cubic-bezier(.65,0,.35,1); --spring:cubic-bezier(.34,1.56,.64,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--night)}
+body{margin:0;font-family:var(--sans);font-size:var(--t-body);line-height:1.6;color:var(--ink);background:var(--ivory);overflow-x:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.025em;line-height:1.12;margin:0}
+h2{font-size:var(--t-h2)}
+h3{font-size:var(--t-body);font-family:var(--sans);font-weight:600;letter-spacing:0;line-height:1.3}
+p{margin:0}
+.small{font-size:var(--t-small)}
+.wrap{padding-inline:var(--pad);max-width:1560px;margin-inline:auto}
+
+/* ---------- Dock button ---------- */
+.btn{--bg:var(--brass);--fg:var(--night);position:relative;display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 8px 0 24px;border-radius:999px;background:var(--bg);color:var(--fg);font-weight:600;font-size:var(--t-body);text-decoration:none;white-space:nowrap;transition:transform .35s var(--spring),background .3s;overflow:hidden;isolation:isolate}
+.btn .dock{position:relative;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--fg);color:var(--bg);transition:transform .5s var(--spring)}
+.btn .dock svg{width:16px;height:16px;transition:transform .45s var(--out)}
+.btn::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--fg);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--out);z-index:-1;opacity:.08}
+@media (hover:hover){
+  .btn:hover .dock{transform:translateX(4px) scale(1.06)}
+  .btn:hover .dock svg{transform:translateX(2px) rotate(-45deg)}
+  .btn:hover::before{transform:scaleX(1)}
+}
+.btn:active{transform:scale(.96)}
+.btn.ghost{--bg:transparent;--fg:var(--on-dark);box-shadow:inset 0 0 0 1px rgba(243,236,224,.35)}
+.btn.ghost .dock{background:rgba(243,236,224,.14);color:var(--on-dark)}
+.btn.dark{--bg:var(--night);--fg:var(--ivory)}
+.btn[aria-busy="true"] .dock svg{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- Nav ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:50;height:78px;display:flex;align-items:center;justify-content:space-between;padding-inline:var(--pad);color:var(--on-dark);transition:background .45s,height .45s var(--out),box-shadow .45s,color .45s}
+.nav.solid{height:66px;color:var(--ink);background:rgba(246,241,232,.84);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 1px 0 rgba(22,19,15,.08),0 10px 30px -18px rgba(22,19,15,.25)}
+.nav.solid .menu-btn{box-shadow:inset 0 0 0 1px rgba(22,19,15,.18)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:34px;height:36px}
+.brand b{font-family:var(--serif);font-weight:500;font-size:19px;letter-spacing:-.01em;line-height:1.25}
+.brand b span{display:block;margin-top:2px;font-family:var(--sans);font-size:11px;line-height:1.3;letter-spacing:.2em;text-transform:uppercase;opacity:.7}
+.nav-links{display:flex;align-items:center;gap:clamp(18px,2.6vw,40px)}
+.nav-links a{position:relative;text-decoration:none;font-size:15px;opacity:.9}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--out)}
+@media (hover:hover){.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}}
+.nav .btn{height:44px;padding-left:18px;font-size:15px}
+.nav .btn .dock{width:32px;height:32px}
+.menu-btn{display:none;align-items:center;gap:10px;height:44px;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(243,236,224,.3);font-size:15px}
+.menu-btn i{display:grid;gap:4px}.menu-btn i::before,.menu-btn i::after{content:"";width:16px;height:1.5px;background:currentColor;border-radius:2px}
+
+/* Serif side drawer */
+.drawer{position:fixed;inset:0;z-index:80;pointer-events:none;visibility:hidden;transition:visibility 0s .7s}
+.drawer.open{visibility:visible;transition:none}
+.drawer .scrim{position:absolute;inset:0;background:rgba(6,9,14,.5);opacity:0;transition:opacity .45s}
+.drawer .panel{position:absolute;top:10px;right:10px;bottom:10px;width:min(440px,calc(100% - 20px));border-radius:22px;background:rgba(20,28,42,.82);backdrop-filter:blur(24px) saturate(1.3);-webkit-backdrop-filter:blur(24px) saturate(1.3);border:1px solid rgba(243,236,224,.12);color:var(--on-dark);padding:26px 30px 30px;display:flex;flex-direction:column;clip-path:circle(0 at calc(100% - 52px) 34px);transition:clip-path .7s var(--ease)}
+.drawer.open{pointer-events:auto}
+.drawer.open .scrim{opacity:1}
+.drawer.open .panel{clip-path:circle(150% at calc(100% - 52px) 34px)}
+.drawer .close{align-self:flex-end;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(243,236,224,.1);transition:transform .4s var(--spring)}
+.drawer .close:active{transform:scale(.9)}
+.drawer nav{margin-top:auto;display:grid;gap:6px}
+.d-pic{position:relative;flex:1;min-height:150px;margin:14px 0 22px;border-radius:16px;overflow:hidden;background:var(--night-2);opacity:0;transform:scale(.94);transition:opacity .6s .15s,transform .9s .1s var(--out)}
+.drawer.open .d-pic{opacity:1;transform:none}
+.d-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .9s,transform 6s linear}
+.d-pic img.on{opacity:1;transform:scale(1)}
+.d-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(12,18,28,.55))}
+.drawer nav{margin-top:0}
+.drawer nav a{font-family:var(--serif);font-size:clamp(38px,9vw,52px);line-height:1.15;text-decoration:none;opacity:0;transform:translateY(18px);transition:opacity .5s,transform .6s var(--out)}
+.drawer.open nav a{opacity:1;transform:none}
+.drawer.open nav a:nth-child(2){transition-delay:.05s}.drawer.open nav a:nth-child(3){transition-delay:.1s}.drawer.open nav a:nth-child(4){transition-delay:.15s}
+.drawer .meta{margin-top:36px;padding-top:20px;border-top:1px solid rgba(243,236,224,.14);color:var(--on-dark-mute);display:grid;gap:4px}
+.drawer .meta a{text-decoration:none;color:var(--on-dark)}
+
+/* ---------- Hero (expanding reveal) ---------- */
+.hero{position:relative;height:100svh;min-height:640px;background:var(--night);color:var(--on-dark);overflow:hidden}
+.hero-media{position:absolute;inset:0;clip-path:inset(22% 28% 30% 28% round 16px);transition:clip-path 1.15s var(--ease)}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:62% 46%;transform:scale(1.18);transition:transform 1.6s var(--out);background:#1a2232 url(img/hero-lqip.webp) center/cover}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,20,.55) 0%,rgba(8,12,20,.05) 30%,rgba(8,12,20,.1) 55%,rgba(8,12,20,.78) 100%),linear-gradient(90deg,rgba(8,12,20,.55) 0%,transparent 55%)}
+.ready .hero-media{clip-path:inset(0 0 0 0 round 0)}
+.ready .hero-media img{transform:scale(1.03)}
+.hero-copy{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(150px + 7vh);max-width:880px}
+.hero h1{font-size:var(--t-display);line-height:1.08}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.16em;margin-bottom:-.12em}
+.hero h1 .ln span{display:block;transform:translateY(108%);transition:transform 1.1s var(--out)}
+.hero h1 em{font-style:normal;color:var(--brass)}
+.ready .hero h1 .ln span{transform:none}
+.ready .hero h1 .ln:nth-child(2) span{transition-delay:.09s}
+.hero-sub{margin-top:22px;max-width:46ch;color:var(--on-dark-mute);opacity:0;transform:translateY(14px);transition:opacity .9s .35s,transform .9s .35s var(--out)}
+.ready .hero-sub{opacity:1;transform:none}
+
+/* Booking bar (glass) */
+.book{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(22px,4.5vh,44px);z-index:5;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.4fr) minmax(0,1fr) auto;align-items:center;gap:6px;padding:8px;border-radius:24px;background:rgba(243,236,224,.12);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(243,236,224,.2);box-shadow:0 24px 60px rgba(0,0,0,.28);opacity:0;transform:translateY(24px);transition:opacity .9s .55s,transform 1s .55s var(--out)}
+.ready .book{opacity:1;transform:none}
+.field{min-width:0}.field>span{min-width:0;flex:1}
+.field{position:relative;display:flex;align-items:center;gap:14px;height:68px;padding:0 18px;border-radius:17px;text-align:left;transition:background .3s}
+.field svg{flex:none;width:20px;height:20px;opacity:.8}
+.field .lab{display:block;font-size:var(--t-small);color:var(--on-dark-mute);line-height:1.2}
+.field .val{display:block;font-size:var(--t-body);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:22ch}
+.field[aria-expanded="true"],.field:hover{background:rgba(243,236,224,.12)}
+.field.err{animation:shake .45s}
+.field.err .lab{color:#ffb4a2}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.book .btn{height:60px;padding-left:26px;margin-left:4px}
+.book .btn .dock{width:44px;height:44px}
+
+/* Popovers */
+.pop{position:absolute;bottom:calc(100% + 12px);z-index:20;min-width:300px;padding:18px;border-radius:20px;background:var(--paper);color:var(--ink);border:1px solid rgba(255,255,255,.7);box-shadow:0 30px 80px rgba(6,9,14,.35),inset 0 1px 0 #fff;opacity:0;visibility:hidden;transform:translateY(10px) scale(.97);transform-origin:bottom left;pointer-events:none;transition:opacity .25s,transform .45s var(--spring),visibility 0s .45s}
+.pop.open{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:opacity .25s,transform .45s var(--spring),visibility 0s}
+.pop-cal{left:0;width:340px}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-head b{font-family:var(--serif);font-weight:400;font-size:20px}
+.cal-nav{display:flex;gap:6px}
+.icon-btn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(22,19,15,.06);transition:background .2s,transform .3s var(--spring)}
+.icon-btn:hover{background:rgba(22,19,15,.12)}.icon-btn:active{transform:scale(.9)}
+.icon-btn:disabled{opacity:.3;cursor:default}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.cal-grid .dow{font-size:11.5px;color:var(--muted);padding:4px 0 6px;letter-spacing:.06em}
+.day{height:40px;border-radius:12px;font-size:14.5px;position:relative;transition:background .2s,color .2s,transform .3s var(--spring)}
+.day:hover:not(:disabled){background:rgba(22,19,15,.07)}
+.day:active:not(:disabled){transform:scale(.9)}
+.day:disabled{color:rgba(22,19,15,.25);cursor:default}
+.day.in{background:rgba(214,166,90,.22);border-radius:0}
+.day.start,.day.end{background:var(--night);color:var(--ivory)}
+.day.today::after{content:"";position:absolute;left:50%;bottom:6px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--brass-deep)}
+.cal-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:var(--t-small);color:var(--muted)}
+.cal-foot button{font-weight:600;color:var(--ink)}
+.pop-guests{left:0;width:300px}
+.step-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0}
+.step-row+.step-row{border-top:1px solid var(--line)}
+.step-row small{display:block;color:var(--muted);font-size:var(--t-small)}
+.stepper{display:flex;align-items:center;gap:12px}
+.stepper output{min-width:20px;text-align:center;font-weight:600}
+.pop-room{left:0!important;right:0;width:auto;padding:12px 0}
+.pr-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 12px;scroll-padding-inline:12px;overscroll-behavior-x:contain;cursor:grab}
+.pr-track::-webkit-scrollbar{display:none}
+.lb-track.dragging{scroll-snap-type:none}
+.lb-track{cursor:grab}.lb-track.dragging{cursor:grabbing}
+.room figure{cursor:zoom-in}
+.pr-track.dragging{cursor:grabbing;scroll-snap-type:none}.pr-track.dragging *{pointer-events:none}
+.pr-card{position:relative;flex:0 0 clamp(300px,31%,420px);aspect-ratio:3/2;scroll-snap-align:start;border-radius:14px;overflow:hidden;background:var(--night-2);color:var(--on-dark);text-align:left;cursor:zoom-in;transition:transform .45s var(--spring)}
+.pr-card:active{transform:scale(.98)}
+.pr-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--out);-webkit-user-drag:none}
+@media (hover:hover){.pr-card:hover img{transform:scale(1.06)}}
+.pr-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,20,0) 45%,rgba(8,12,20,.82));pointer-events:none}
+.pr-card::before{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;box-shadow:inset 0 0 0 3px var(--brass);opacity:0;transition:opacity .3s;pointer-events:none}
+.pr-card.sel::before{opacity:1}
+.pr-info{position:absolute;left:16px;right:16px;bottom:14px;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.pr-info .nm{display:block;font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.15}
+.pr-info small{display:block;font-size:var(--t-small);color:var(--on-dark-mute);line-height:1.35}
+.pr-price{text-align:right;flex:none}.pr-price b{font-weight:600;font-size:var(--t-body)}
+.pr-count,.pr-tick{position:absolute;top:12px;z-index:1;display:flex;align-items:center;gap:5px;height:28px;padding:0 10px;border-radius:999px;font-size:var(--t-small);background:rgba(12,18,28,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.pr-count{right:12px}.pr-count svg{width:13px;height:13px}
+.pr-tick{left:12px;background:var(--brass);color:var(--night);font-weight:600;opacity:0;transform:scale(.8);transition:opacity .25s,transform .4s var(--spring)}
+.pr-tick svg{width:12px;height:12px}
+.pr-card.sel .pr-tick{opacity:1;transform:none}
+
+/* Full-screen room gallery */
+.lb{position:fixed;inset:0;z-index:90;display:grid;grid-template-rows:auto 1fr auto;background:#080b11;color:var(--on-dark);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.lb.open{opacity:1;visibility:visible;transition:opacity .35s}
+.lb-top,.lb-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px max(16px,var(--pad))}
+.lb-top b{font-family:var(--serif);font-weight:400;font-size:20px;display:block}
+.lb-top span,.lb-foot small{font-size:var(--t-small);color:var(--on-dark-mute)}
+.lb-close{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:rgba(243,236,224,.1);transition:transform .35s var(--spring),background .2s}
+.lb-close:active{transform:scale(.9)}
+.lb-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain;min-height:0}
+.lb-track::-webkit-scrollbar{display:none}
+.lb-track figure{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;padding:0 max(12px,calc(var(--pad) + 40px));min-height:0}
+.lb-track img{max-width:100%;max-height:100%;border-radius:14px;object-fit:contain;transform:scale(.96);transition:transform .6s var(--out)}
+.lb.open .lb-track img{transform:none}
+.lb-nav{position:absolute;top:50%;width:52px;height:52px;margin-top:-26px;border-radius:50%;display:grid;place-items:center;background:rgba(243,236,224,.12);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:opacity .2s,transform .35s var(--spring)}
+.lb-nav:active{transform:scale(.9)}.lb-nav:disabled{opacity:0;pointer-events:none}
+.lb-prev{left:max(12px,calc(var(--pad) - 30px))}.lb-next{right:max(12px,calc(var(--pad) - 30px))}
+.lb-dots{display:flex;gap:6px}.lb-dots i{width:6px;height:6px;border-radius:50%;background:rgba(243,236,224,.3);transition:background .3s,transform .3s var(--spring)}
+.lb-dots i.on{background:var(--brass);transform:scale(1.3)}
+.lb-foot .price-l b{display:block;font-weight:600}
+
+/* ---------- Intro collage ---------- */
+.intro{padding-block:clamp(80px,11vw,150px) clamp(50px,7vw,90px);display:grid;grid-template-columns:1fr 1.15fr .45fr 1.15fr;grid-template-areas:"a h h t" "a c w w";gap:clamp(14px,1.6vw,24px);align-items:start}
+.ph{margin:0;border-radius:clamp(20px,2.4vw,34px);overflow:hidden;background:#d8cfc0}
+.ph img{width:100%;height:100%;object-fit:cover}
+.in-a{grid-area:a;align-self:stretch;min-height:420px;margin-top:clamp(60px,7vw,110px)}
+.in-t{grid-area:t;aspect-ratio:16/10}
+.in-w{grid-area:w;aspect-ratio:2/1}
+.in-h{grid-area:h;padding-top:clamp(10px,2vw,30px)}
+.in-h h2{line-height:1.12}.in-h h2 span{display:block}.in-h h2 span+span{padding-left:1.6em}
+.in-h h2 em{font-style:normal;color:var(--brass-deep)}
+.in-h p{color:var(--muted);max-width:44ch;margin:22px 0 0 calc(var(--t-h2)*1.6)}
+.in-c{grid-area:c;display:flex;flex-direction:column;align-items:center;gap:28px;padding-top:12px}
+.lines{display:flex;gap:22px;height:clamp(70px,8vw,110px)}
+.lines i{width:1px;background:linear-gradient(var(--line),rgba(22,19,15,.35));transform:scaleY(0);transform-origin:top;transition:transform 1.2s var(--out)}
+.lines i:nth-child(2){margin-top:14px;transition-delay:.12s}.lines i:nth-child(3){transition-delay:.24s}
+.in-c.in .lines i{transform:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:28px 0 26px;padding-left:clamp(0px,2vw,28px)}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat b{display:block;font-family:var(--serif);font-weight:400;font-size:var(--t-h2);line-height:1}
+.stat span{font-size:var(--t-small);color:var(--muted)}
+
+/* ---------- Rooms: price-tab cards ---------- */
+.rooms{padding-block:clamp(80px,10vw,140px) clamp(60px,8vw,110px)}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:clamp(28px,4vw,48px)}
+.sec-head p{color:var(--muted);max-width:40ch;margin-top:14px}
+.car-ctrl{display:flex;gap:10px;flex:none}
+.car-ctrl .icon-btn{width:52px;height:52px;background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+.track{display:flex;gap:clamp(14px,1.8vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:var(--pad);scroll-padding-inline:var(--pad);cursor:grab;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.track.dragging{cursor:grabbing;scroll-snap-type:none}
+.track.dragging .room{pointer-events:none}
+.room{flex:0 0 clamp(290px,31vw,460px);scroll-snap-align:start;user-select:none;-webkit-user-select:none}
+.room figure{margin:0;position:relative;aspect-ratio:4/3;border-radius:clamp(22px,2.4vw,32px);overflow:hidden;background:#d8cfc0}
+.room figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--out);-webkit-user-drag:none}
+@media (hover:hover){.room:hover figure img{transform:scale(1.05)}}
+.ptab{position:absolute;top:0;left:50%;transform:translateX(-50%);padding:10px 24px 12px;border-radius:0 0 18px 18px;background:var(--ivory);white-space:nowrap;font-size:var(--t-small);color:var(--muted)}
+.ptab b{font-size:var(--t-body);font-weight:600;color:var(--ink)}
+.ptab::before,.ptab::after{content:"";position:absolute;top:0;width:18px;height:18px}
+.ptab::before{right:100%;background:radial-gradient(circle at 0 100%,transparent 17.5px,var(--ivory) 18px)}
+.ptab::after{left:100%;background:radial-gradient(circle at 100% 100%,transparent 17.5px,var(--ivory) 18px)}
+.vp{position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:12px;background:rgba(251,248,242,.92);font-size:var(--t-small);font-weight:600;transition:transform .35s var(--spring),background .2s}
+.vp svg{width:14px;height:14px}.vp:active{transform:scale(.95)}
+@media (hover:hover){.room:hover .vp{background:var(--ivory)}}
+.room .tag{position:absolute;right:16px;bottom:16px;padding:6px 12px;border-radius:999px;font-size:var(--t-small);font-weight:500;background:var(--night);color:var(--ivory)}
+.room-meta{padding:16px 6px 0}
+.room-meta span{font-size:var(--t-small);color:var(--muted)}
+.room-meta h3{font-family:var(--serif);font-weight:400;font-size:clamp(22px,1.9vw,28px);line-height:1.15;margin-top:2px}
+.progress{height:2px;background:var(--line);margin-top:34px;border-radius:2px;overflow:hidden}
+.progress i{display:block;height:100%;width:30%;background:var(--ink);transform-origin:left;transition:transform .2s}
+
+/* ---------- Your stay in three steps ---------- */
+.steps{padding-block:clamp(40px,6vw,80px) clamp(90px,11vw,150px)}
+.steps>h2{text-align:center;max-width:16ch;margin:0 auto clamp(28px,4vw,48px)}
+.st-panel{position:relative;display:grid;grid-template-columns:repeat(3,1fr);aspect-ratio:16/7;min-height:440px;border-radius:clamp(22px,2.4vw,32px);overflow:hidden;color:var(--on-dark);isolation:isolate;background:var(--night)}
+.st-panel>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:0;transform:scale(1.06);transition:opacity .9s,transform 1.6s var(--out)}
+.st-panel>img.on{opacity:1;transform:none}
+.st-panel::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,12,20,.35),rgba(8,12,20,.6))}
+.st{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:16px;padding:clamp(24px,3vw,40px) 22px;text-align:center;color:inherit}
+.st+.st{border-left:1px solid rgba(243,236,224,.4)}
+.st .n{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:var(--t-small);background:rgba(243,236,224,.18);transition:background .4s,color .4s,transform .5s var(--spring)}
+.st h3{font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.2vw,32px);opacity:.42;transition:opacity .4s}
+.st p{font-size:var(--t-small);max-width:28ch;color:var(--on-dark);opacity:0;transform:translateY(8px);transition:opacity .4s,transform .5s var(--out)}
+.st[aria-pressed="true"] .n{background:var(--ivory);color:var(--night);transform:scale(1.08)}
+.st[aria-pressed="true"] h3{opacity:1}
+.st[aria-pressed="true"] p{opacity:.9;transform:none}
+.st .mid{display:grid;gap:12px;justify-items:center}
+
+/* ---------- Facilities: list + split photo ---------- */
+.fac{padding-block:clamp(40px,6vw,80px) clamp(90px,11vw,150px);display:grid;grid-template-columns:minmax(260px,.75fr) 2fr;gap:clamp(30px,5vw,80px);align-items:center}
+.fac>*{min-width:0}
+.fx-side>p{color:var(--muted);margin-top:14px;max-width:36ch}
+.fx-list{list-style:none;margin:clamp(24px,3vw,40px) 0;padding:0;display:grid;gap:4px}
+.fx-list button{position:relative;padding:10px 0;font-family:var(--serif);font-size:clamp(20px,1.7vw,24px);color:var(--muted);transition:color .3s}
+.fx-list button::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--out)}
+.fx-list button[aria-selected="true"]{color:var(--ink)}
+.fx-list button[aria-selected="true"]::after{transform:none}
+@media (hover:hover){.fx-list button:hover{color:var(--ink)}}
+.fx-view{position:relative;height:clamp(440px,44vw,640px);display:grid;grid-template-rows:1fr 1fr;gap:10px}
+.fx-pane{position:relative;border-radius:clamp(22px,2.4vw,32px);overflow:hidden;background:#d8cfc0}
+.fx-pane img{position:absolute;left:0;width:100%;height:calc(200% + 10px);object-fit:cover;opacity:0;transition:opacity .7s,transform 1.4s var(--out);transform:scale(1.04)}
+.fx-pane:first-child img{top:0}.fx-pane:nth-child(2) img{top:auto;bottom:0}
+.fx-pane img.on{opacity:1;transform:none}
+.fx-card{position:absolute;left:18%;right:18%;top:50%;transform:translateY(-50%);padding:22px 28px;border-radius:20px;background:var(--paper);box-shadow:0 24px 60px -24px rgba(22,19,15,.4)}
+.fx-card h3{font-family:var(--serif);font-weight:400;font-size:clamp(20px,1.7vw,24px)}
+.fx-card p{font-size:var(--t-small);color:var(--muted);margin-top:6px}
+.fx-card .sw{transition:opacity .3s,transform .4s var(--out)}
+.fx-card.swap .sw{opacity:0;transform:translateY(6px)}
+
+/* ---------- Dining: three tall photos ---------- */
+.dining{background:var(--night);color:var(--on-dark);padding-block:clamp(90px,11vw,150px)}
+.din-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:clamp(30px,4vw,52px)}
+.din-head p{color:var(--on-dark-mute);margin-top:16px;max-width:46ch}
+.din-head h2 em{font-style:normal;color:var(--brass)}
+.din-meta{margin-top:20px;display:flex;gap:36px;flex-wrap:wrap}
+.din-meta div{font-size:var(--t-small);color:var(--on-dark-mute)}
+.din-meta b{display:block;color:var(--on-dark);font-size:var(--t-body);font-weight:500}
+.din-row{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.4vw,20px)}
+.din-row figure{margin:0;aspect-ratio:4/5;border-radius:clamp(22px,2.4vw,34px);overflow:hidden;background:#222b3a}
+.din-row figure{position:relative}
+.din-row figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(8,12,20,.78));pointer-events:none}
+.din-row img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--out)}
+.din-row figcaption{position:absolute;left:20px;right:20px;bottom:18px;z-index:1;display:grid;gap:8px;justify-items:start}
+.din-row figcaption span{padding:5px 12px;border-radius:999px;background:rgba(243,236,224,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:var(--t-small);color:var(--on-dark)}
+.din-row figcaption b{font-weight:500;font-size:clamp(20px,1.7vw,24px);line-height:1.2;color:var(--on-dark)}
+@media (hover:hover){.din-row figure:hover img{transform:scale(1.05)}}
+.din-row figure:nth-child(2){transition-delay:.08s}.din-row figure:nth-child(3){transition-delay:.16s}
+
+/* ---------- Founder (portrait + signature + facts) ---------- */
+.founder{padding-block:clamp(90px,11vw,150px);display:grid;grid-template-columns:minmax(260px,.85fr) 1.15fr;gap:clamp(40px,7vw,120px);align-items:center}
+.f-pic{position:relative;margin:0 0 22px;max-width:440px;aspect-ratio:3/4}
+.f-pic::before{content:"";position:absolute;inset:22px -22px -22px 22px;border:1px solid var(--brass);border-radius:clamp(22px,2.4vw,32px);transform:translate(-10px,-10px);opacity:0;transition:transform 1.2s var(--out),opacity 1s}
+.f-pic.in::before{transform:none;opacity:1}
+.f-pic img{position:relative;width:100%;height:100%;object-fit:cover;object-position:50% 12%;border-radius:clamp(22px,2.4vw,32px);background:#d9cfbf}
+.founder .copy h2{max-width:15ch}
+.founder .copy p{color:var(--muted);margin-top:22px;max-width:50ch}
+.f-sign{margin-top:34px;display:flex;align-items:center;gap:16px}
+.f-sign::before{content:"";width:44px;height:1px;background:var(--brass-deep)}
+.f-sign b{font-weight:500;font-size:clamp(20px,1.7vw,24px);letter-spacing:-.01em}
+.f-facts{margin:30px 0 0;display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:12px clamp(24px,4vw,56px);padding-top:24px;border-top:1px solid var(--line)}
+.f-facts dt{font-size:var(--t-small);color:var(--muted)}
+.f-facts dd{margin:4px 0 0;font-weight:500}
+
+/* ---------- Visit: zooming map ---------- */
+.visit{padding-bottom:clamp(90px,11vw,150px)}
+.visit>h2{margin-bottom:clamp(24px,3vw,40px)}
+.map-card{position:relative;height:clamp(440px,calc(100svh - 240px),620px);border-radius:clamp(22px,2.4vw,32px);overflow:hidden;background:#e7e1d6;isolation:isolate}
+#map{position:absolute;inset:0;z-index:0;background:#dfe5e3}
+#map .leaflet-tile-pane{filter:saturate(.7) sepia(.14) brightness(1.02)}
+#map .leaflet-control-attribution{font-size:10px;background:rgba(251,248,242,.7)}
+#map .leaflet-control-zoom{border:0;box-shadow:0 8px 24px -12px rgba(22,19,15,.4);border-radius:14px;overflow:hidden}
+#map .leaflet-control-zoom a{width:40px;height:40px;line-height:40px;color:var(--ink);background:var(--paper)}
+.m-stage{position:absolute;top:18px;right:18px;z-index:2;display:flex;align-items:center;gap:10px;height:38px;padding:0 16px;border-radius:999px;background:rgba(12,18,28,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--on-dark);font-size:var(--t-small)}
+.m-stage i{width:7px;height:7px;border-radius:50%;background:var(--brass)}
+.m-panel{position:absolute;left:18px;top:18px;bottom:18px;z-index:2;width:min(380px,calc(100% - 36px));display:flex;flex-direction:column;gap:18px;padding:clamp(22px,2.4vw,32px);border-radius:24px;background:rgba(251,248,242,.9);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 24px 60px -30px rgba(22,19,15,.5)}
+.m-panel address{font-style:normal;color:var(--muted)}
+.m-far{display:grid;gap:10px}
+.m-far .btn{align-self:start;justify-self:start}
+.m-out{min-height:44px;font-size:var(--t-small);color:var(--muted)}
+.m-out b{display:block;font-size:clamp(20px,1.7vw,24px);font-weight:500;color:var(--ink);line-height:1.25}
+.contact-list{display:grid;gap:2px;margin-top:auto}
+.contact-list a{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .35s var(--out)}
+.contact-list a:hover{padding-inline:6px}
+.contact-list a span{color:var(--muted);font-size:var(--t-small)}
+.pin{position:relative;display:block}
+.pin i{position:absolute;left:-11px;top:-11px;width:22px;height:22px;border-radius:50%;background:var(--brass);border:3px solid var(--paper);box-shadow:0 0 0 6px rgba(214,166,90,.25),0 6px 16px rgba(12,18,28,.35)}
+.pin b{position:absolute;left:50%;bottom:20px;transform:translate(-50%,6px);white-space:nowrap;padding:8px 14px;border-radius:12px;background:var(--night);color:var(--ivory);font:500 13px var(--sans);opacity:0;transition:opacity .5s,transform .6s var(--spring)}
+.pin.show b{opacity:1;transform:translate(-50%,0)}
+.you i{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:#3d7bd9;border:3px solid #fff;box-shadow:0 4px 12px rgba(12,18,28,.3)}
+
+/* ---------- Closing CTA with side photos ---------- */
+.plan{padding-block:clamp(40px,6vw,80px) clamp(100px,12vw,170px);display:grid;grid-template-columns:1fr 1.6fr 1fr;align-items:center;gap:clamp(20px,4vw,60px);text-align:center}
+.plan .ph{aspect-ratio:3/4;max-width:260px;width:100%}
+.plan .ph:first-child{justify-self:start;margin-top:clamp(40px,6vw,90px)}
+.plan .ph:last-child{justify-self:end;margin-bottom:clamp(40px,6vw,90px)}
+.plan h2{max-width:14ch;margin-inline:auto}
+.plan p{color:var(--muted);max-width:42ch;margin:18px auto 30px}
+
+/* ---------- Footer (background reveal + rising wordmark) ---------- */
+.foot{position:relative;color:var(--on-dark);background:var(--night);overflow:hidden;isolation:isolate}
+.foot-bg{position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity 1.4s}
+.foot-bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 2s var(--out)}
+.foot-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,18,28,.9),rgba(12,18,28,.35) 40%,rgba(12,18,28,.9) 72%,var(--night))}
+.foot.lit .foot-bg{opacity:1}.foot.lit .foot-bg img{transform:scale(1)}
+.foot-cta{padding-block:clamp(120px,15vw,210px) clamp(70px,8vw,110px);display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.foot-cta h2{font-size:var(--t-display);max-width:11ch;line-height:1.08}
+.foot-cta h2 em{font-style:normal;color:var(--brass)}
+.foot-act{display:flex;gap:12px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 22px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(243,236,224,.35);text-decoration:none;font-weight:600;transition:background .3s,transform .35s var(--spring)}
+.chip:hover{background:rgba(243,236,224,.1)}.chip:active{transform:scale(.96)}
+.chip svg{width:18px;height:18px}
+.wordmark{display:flex;justify-content:center;padding:0 var(--pad);margin-top:clamp(10px,2vw,30px);font-weight:500;font-size:clamp(52px,13.2vw,210px);line-height:1.02;padding-bottom:.14em;letter-spacing:-.05em;white-space:nowrap;user-select:none;overflow:hidden}
+.wordmark span{display:inline-block;color:var(--brass);opacity:.9;transform:translateY(70%);transition:transform 1.3s var(--out);transition-delay:calc(var(--i)*45ms)}
+.wordmark span.sp{width:.25em}
+.foot.lit .wordmark span{transform:none}
+.foot-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:30px;padding-block:48px;border-top:1px solid rgba(243,236,224,.14)}
+.foot-grid h3{font-size:var(--t-small);letter-spacing:.14em;text-transform:uppercase;color:var(--on-dark-mute);font-weight:500;margin-bottom:14px}
+.foot-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.foot-grid a{text-decoration:none;opacity:.88}.foot-grid a:hover{opacity:1;color:var(--brass)}
+.foot-grid p{color:var(--on-dark-mute);max-width:32ch}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:22px 30px;border-top:1px solid rgba(243,236,224,.14);font-size:var(--t-small);color:var(--on-dark-mute)}
+
+/* ---------- Toasts ---------- */
+.toasts{position:fixed;left:50%;bottom:24px;z-index:100;display:grid;gap:8px;transform:translateX(-50%);width:min(440px,calc(100% - 32px));pointer-events:none}
+.toast{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:16px;background:rgba(20,28,42,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:var(--on-dark);border:1px solid rgba(243,236,224,.14);box-shadow:0 20px 50px rgba(0,0,0,.3);font-size:15px;animation:tin .5s var(--spring) both;pointer-events:auto}
+.toast i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--brass);color:var(--night);font-style:normal}
+.toast.out{animation:tout .35s var(--ease) forwards}
+@keyframes tin{from{opacity:0;transform:translateY(16px) scale(.94)}}
+@keyframes tout{to{opacity:0;transform:translateY(10px) scale(.96)}}
+
+/* Reveal on scroll */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s,transform 1s var(--out)}
+.rv.in{opacity:1;transform:none}
+.below{content-visibility:auto;contain-intrinsic-size:auto 900px}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1100px){
+  .nav-links a{display:none}.menu-btn{display:inline-flex}
+  .book{grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:22px}
+  .book .f-room{grid-column:span 2}
+  .book .btn{grid-column:span 2;margin:4px 0 0;justify-content:center;padding-left:8px}
+  .book .btn .dock{position:absolute;right:8px}
+  .hero-copy{bottom:calc(290px + 4vh)}
+  .founder{grid-template-columns:1fr}.f-pic{max-width:360px}
+  .map-card{height:auto;display:flex;flex-direction:column}#map{position:relative;height:440px}.m-panel{position:relative;inset:auto;width:auto;border-radius:0;background:var(--paper)}
+  .intro{grid-template-columns:1fr 1fr;grid-template-areas:"h h" "a t" "a w" "c c"}
+  .in-a{margin-top:0;min-height:0}.in-w{aspect-ratio:16/10}
+  .fac{grid-template-columns:1fr}
+  .plan{grid-template-columns:1fr 1fr}.plan .copy{grid-column:span 2;order:-1}.plan .ph{justify-self:center!important;margin:0!important}
+  .visit-card{grid-template-columns:1fr}.visit-card figure{min-height:280px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  :root{--t-body:16px;--t-display:clamp(34px,10vw,40px)}
+  .nav .btn{display:none}
+  .brand b{font-size:17px}
+  .hero{min-height:720px}
+  .hero-copy{bottom:330px}
+  .hero-media img{object-position:68% 50%}
+  .book{left:12px;right:12px;bottom:12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:6px;gap:4px}
+  .field{height:62px;padding:0 14px;gap:10px}.field svg{display:none}
+  .field .val{max-width:100%}
+  .pop{left:0!important;right:0;bottom:calc(100% + 10px);width:auto!important;min-width:0;transform-origin:bottom center}
+  .pr-card{flex-basis:86%}
+  .lb-nav{display:none}.lb-track figure{padding:0 12px}
+  .lb-foot{flex-wrap:wrap;row-gap:12px;padding-bottom:max(16px,env(safe-area-inset-bottom))}.lb-dots{order:-1;width:100%;justify-content:center}
+  .lb-foot .btn{width:100%;justify-content:center;padding-left:8px}.lb-foot .btn .dock{position:absolute;right:8px}
+  .stats{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .sec-head{flex-direction:column;align-items:start}.car-ctrl{display:none}
+  .room{flex-basis:84vw}
+  .in-h p{margin-left:0}.in-h h2 span+span{padding-left:.8em}
+  .st-panel{grid-template-columns:1fr;grid-template-rows:repeat(3,1fr);aspect-ratio:auto;height:600px}
+  .st+.st{border-left:0;border-top:1px solid rgba(243,236,224,.4)}
+  .st{flex-direction:row;justify-content:flex-start;text-align:left;gap:16px;padding:18px 20px}
+  .st .mid{justify-items:start;gap:4px}.st .ic{display:none}
+  .st p{max-height:0;overflow:hidden;transition:opacity .4s,max-height .5s var(--out)}
+  .st[aria-pressed="true"] p{max-height:80px}
+  .fx-list{display:flex;flex-wrap:wrap;gap:0 20px;margin:18px 0 24px}
+  .fx-list button{font-size:18px;padding:8px 0}
+  .fx-view{height:480px}.fx-card{left:12px;right:12px;padding:18px 20px}
+  .din-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1*var(--pad));padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
+  .din-row::-webkit-scrollbar{display:none}.din-row figure{flex:0 0 78%;scroll-snap-align:start}
+  .foot-grid{grid-template-columns:1fr}
+  .f-facts{grid-template-columns:1fr 1fr}.m-stage{top:12px;right:12px}#map{height:380px}
+  .foot-act{width:100%;flex-direction:column}.foot-act>*{justify-content:center}.foot-act .btn{padding-left:8px}.foot-act .btn .dock{position:absolute;right:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="De Santiago Milan Hotel and Suites, home">
+    <img src="img/logo.webp" alt="" width="34" height="36">
+    <b>De Santiago Milan<span>Hotel &amp; Suites</span></b>
+  </a>
+  <div class="nav-links">
+    <a href="#rooms">Rooms</a><a href="#facilities">Facilities</a><a href="#dining">Dining</a><a href="#visit">Visit</a>
+    <a class="btn" href="#book" data-focus-book>Book a stay<span class="dock"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="drawer">Menu<i aria-hidden="true"></i></button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="scrim" data-close></div>
+  <div class="panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <button class="close" data-close aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.6"><path d="M3 3l12 12M15 3L3 15"/></svg></button>
+    <figure class="d-pic" aria-hidden="true">
+      <img data-src="img/poolnight-1200.webp" alt="" width="1056" height="672" loading="lazy" decoding="async" class="on">
+      <img data-src="img/r/suite0-s.webp" alt="" width="560" height="365" loading="lazy" decoding="async">
+      <img data-src="img/food2-800.webp" alt="" width="800" height="533" loading="lazy" decoding="async">
+      <img data-src="img/lobby-800.webp" alt="" width="800" height="533" loading="lazy" decoding="async">
+    </figure>
+    <nav>
+      <a href="#rooms" data-close>Rooms &amp; suites</a>
+      <a href="#facilities" data-close>Facilities</a>
+      <a href="#dining" data-close>Dining</a>
+      <a href="#visit" data-close>Visit us</a>
+    </nav>
+    <div class="meta small">
+      <a href="tel:+2349082932697">+234 908 293 2697</a>
+      <span>Festac Access Road, Festac Town, Lagos</span>
+    </div>
+  </div>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbName" aria-hidden="true">
+  <div class="lb-top"><div><b id="lbName"></b><span id="lbCount"></span></div><button type="button" class="lb-close" id="lbClose" aria-label="Close photos"><svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.6"><path d="M3 3l12 12M15 3L3 15"/></svg></button></div>
+  <div class="lb-track" id="lbTrack"></div>
+  <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Previous photo"><svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 2L4 7l5 5"/></svg></button>
+  <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Next photo"><svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 2l5 5-5 5"/></svg></button>
+  <div class="lb-foot"><div class="price-l"><b id="lbPrice"></b><small id="lbSpec"></small></div><div class="lb-dots" id="lbDots"></div><button type="button" class="btn" id="lbPick">Choose this room<span class="dock"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button></div>
+</div>
+
+<main id="main">
+<section class="hero" id="top" aria-label="Welcome">
+  <div class="hero-media">
+    <img src="img/hero-1600.webp" srcset="img/hero-960.webp 960w, img/hero-1600.webp 1600w, img/hero-2400.webp 2400w" sizes="100vw" width="2400" height="1604" alt="De Santiago Milan Hotel's glass facade lit up at dusk on the Festac Access Road" fetchpriority="high" decoding="async" id="heroImg">
+  </div>
+  <div class="hero-copy">
+    <h1><span class="ln"><span>Milan composure,</span></span><span class="ln"><span><em>Lagos</em> warmth.</span></span></h1>
+    <p class="hero-sub">Seventy-six rooms and suites, a pool and rooftop lounge, and a front desk that never closes. Independently owned in Festac Town since 2016.</p>
+  </div>
+
+  <form class="book" id="book" aria-label="Check availability" novalidate>
+    <button type="button" class="field f-room" id="fRoom" aria-haspopup="dialog" aria-expanded="false" aria-controls="popRoom">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2.5 15.5V6M2.5 11.5h15v4M17.5 11.5v-1.5a3 3 0 00-3-3H9.5v4.5"/><circle cx="5.8" cy="9" r="1.6"/></svg>
+      <span><span class="lab">Room</span><span class="val" id="vRoom">Choose a room</span></span>
+    </button>
+    <button type="button" class="field f-dates" id="fDates" aria-haspopup="dialog" aria-expanded="false" aria-controls="popCal">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="4" width="15" height="13.5" rx="2.5"/><path d="M2.5 8.5h15M6.5 2v4M13.5 2v4"/></svg>
+      <span><span class="lab">Check in – check out</span><span class="val" id="vDates">Add dates</span></span>
+    </button>
+    <button type="button" class="field" id="fGuests" aria-haspopup="dialog" aria-expanded="false" aria-controls="popGuests">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="7" r="3.2"/><path d="M2.5 17c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M13.5 4.2a3 3 0 010 5.6M15 12.3c1.4.7 2.3 2.4 2.6 4.7"/></svg>
+      <span><span class="lab">Guests</span><span class="val" id="vGuests">2 adults</span></span>
+    </button>
+    <button type="submit" class="btn" id="checkBtn">Check availability<span class="dock"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
+
+    <div class="pop pop-cal" id="popCal" role="dialog" aria-label="Choose dates">
+      <div class="cal-head"><b id="calMonth"></b><div class="cal-nav"><button type="button" class="icon-btn" id="calPrev" aria-label="Previous month"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 2L4 7l5 5"/></svg></button><button type="button" class="icon-btn" id="calNext" aria-label="Next month"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 2l5 5-5 5"/></svg></button></div></div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="cal-foot"><span id="calHint">Pick your check-in day</span><button type="button" id="calClear">Clear</button></div>
+    </div>
+    <div class="pop pop-guests" id="popGuests" role="dialog" aria-label="Guests">
+      <div class="step-row"><div>Adults<small>Ages 13+</small></div><div class="stepper"><button type="button" class="icon-btn" data-step="adults:-1" aria-label="Fewer adults">−</button><output id="oAdults">2</output><button type="button" class="icon-btn" data-step="adults:1" aria-label="More adults">+</button></div></div>
+      <div class="step-row"><div>Children<small>Under 12</small></div><div class="stepper"><button type="button" class="icon-btn" data-step="kids:-1" aria-label="Fewer children">−</button><output id="oKids">0</output><button type="button" class="icon-btn" data-step="kids:1" aria-label="More children">+</button></div></div>
+    </div>
+    <div class="pop pop-room" id="popRoom" role="dialog" aria-label="Choose your room">
+      <div class="pr-track" id="prTrack" tabindex="0" aria-label="Rooms. Swipe or use the arrow keys."></div>
+    </div>
+  </form>
+</section>
+
+<section class="wrap below" aria-labelledby="introH">
+  <div class="intro">
+    <figure class="ph in-a rv"><img src="img/lounge-800.webp" width="800" height="511" alt="Upstairs lounge with velvet armchairs and brass pillars" loading="lazy" decoding="async" style="object-position:30% 50%"></figure>
+    <div class="in-h">
+      <h2 id="introH" class="rv"><span>A calm address</span><span>on the <em>mainland.</em></span></h2>
+      <p class="rv">Every room, plate and welcome at De Santiago Milan is overseen by its founder. Rest well, work in quiet, swim after dark, and let the kitchen take care of the rest.</p>
+    </div>
+    <figure class="ph in-t rv"><img src="img/bar-800.webp" width="800" height="516" alt="Restaurant table set with glasses and green napkins" loading="lazy" decoding="async"></figure>
+    <div class="in-c rv"><div class="lines" aria-hidden="true"><i></i><i></i><i></i></div><a class="btn dark" href="#rooms">See the rooms<span class="dock"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></div>
+    <figure class="ph in-w rv"><img src="img/r/suite0-l.webp" width="1400" height="912" alt="Santiago Suite bedroom with a gold headboard" loading="lazy" decoding="async"></figure>
+  </div>
+  <div class="stats rv" id="stats">
+    <div class="stat"><b data-count="76">76</b><span>rooms and suites</span></div>
+    <div class="stat"><b data-count="6">6</b><span>room categories</span></div>
+    <div class="stat"><b>24/7</b><span>front desk</span></div>
+    <div class="stat"><b data-count="2016" data-from="2000">2016</b><span>independently owned since</span></div>
+  </div>
+</section>
+
+<section class="rooms below" id="rooms" aria-labelledby="roomsH">
+  <div class="wrap sec-head">
+    <div><h2 id="roomsH" class="rv">Rooms &amp; suites</h2><p class="rv">Six categories, from a well-kept entry room to a two-bedroom private apartment. Drag to browse, tap a photo to look inside.</p></div>
+    <div class="car-ctrl"><button class="icon-btn" id="prevR" aria-label="Previous rooms"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 8H3M7 4L3 8l4 4"/></svg></button><button class="icon-btn" id="nextR" aria-label="Next rooms"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div>
+  </div>
+  <div class="track" id="track" tabindex="0" aria-label="Room types"></div>
+  <div class="wrap"><div class="progress" aria-hidden="true"><i id="prog"></i></div></div>
+</section>
+
+<section class="wrap steps below" aria-labelledby="stH">
+  <h2 id="stH" class="rv">Your stay, in three easy steps</h2>
+  <div class="st-panel rv" id="stPanel">
+    <img src="img/st-room.webp" width="1600" height="1043" alt="" loading="lazy" decoding="async" class="on" style="object-position:50% 60%">
+    <img src="img/st-desk.webp" width="1116" height="728" alt="" loading="lazy" decoding="async" style="object-position:50% 72%">
+    <img src="img/st-lounge.webp" width="1116" height="728" alt="" loading="lazy" decoding="async">
+    <button type="button" class="st" aria-pressed="true"><span class="n">1</span><span class="mid"><h3>Pick your room</h3><p>Six categories from ₦65,000 a night. Choose in the booking bar or send us a WhatsApp.</p></span><span class="ic" aria-hidden="true"></span></button>
+    <button type="button" class="st" aria-pressed="false"><span class="n">2</span><span class="mid"><h3>Check in from 14:00</h3><p>The front desk is open around the clock, so a late flight is never a problem.</p></span><span class="ic" aria-hidden="true"></span></button>
+    <button type="button" class="st" aria-pressed="false"><span class="n">3</span><span class="mid"><h3>Settle in</h3><p>Unwind in the lounge, eat until 23:00 and check out by 12:00 the next day.</p></span><span class="ic" aria-hidden="true"></span></button>
+  </div>
+</section>
+
+<section class="wrap fac below" id="facilities" aria-labelledby="facH">
+  <div class="fx-side">
+    <h2 id="facH" class="rv">Everything on site</h2>
+    <p class="rv">Pool, rooftop, spa, gym and event halls, all a lift ride from your room.</p>
+    <ul class="fx-list rv" role="tablist" aria-label="Facilities"><li><button type="button" role="tab" aria-selected="true" data-fx="0">Outdoor pool</button></li><li><button type="button" role="tab" aria-selected="false" data-fx="1">Rooftop lounge</button></li><li><button type="button" role="tab" aria-selected="false" data-fx="2">Spa</button></li><li><button type="button" role="tab" aria-selected="false" data-fx="3">Fitness centre</button></li><li><button type="button" role="tab" aria-selected="false" data-fx="4">Event halls</button></li><li><button type="button" role="tab" aria-selected="false" data-fx="5">Lobby lounge</button></li></ul>
+    <a class="btn dark rv" href="#book" data-focus-book>Book a room<span class="dock"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+  </div>
+  <div class="fx-view rv" role="tabpanel" aria-live="polite">
+    <div class="fx-pane"><img src="img/pool-new.webp" width="1260" height="1340" alt="" loading="lazy" decoding="async" class="on"><img src="img/roof-1200.webp" width="1200" height="862" alt="" loading="lazy" decoding="async"><img src="img/spa-800.webp" width="800" height="511" alt="" loading="lazy" decoding="async"><img src="img/gym-800.webp" width="800" height="534" alt="" loading="lazy" decoding="async"><img src="img/hall-800.webp" width="800" height="600" alt="" loading="lazy" decoding="async"><img src="img/lobby-1128.webp" width="1128" height="720" alt="" loading="lazy" decoding="async"></div>
+    <div class="fx-pane"><img src="img/pool-new.webp" width="1260" height="1340" alt="" loading="lazy" decoding="async" class="on"><img src="img/roof-1200.webp" width="1200" height="862" alt="" loading="lazy" decoding="async"><img src="img/spa-800.webp" width="800" height="511" alt="" loading="lazy" decoding="async"><img src="img/gym-800.webp" width="800" height="534" alt="" loading="lazy" decoding="async"><img src="img/hall-800.webp" width="800" height="600" alt="" loading="lazy" decoding="async"><img src="img/lobby-1128.webp" width="1128" height="720" alt="" loading="lazy" decoding="async"></div>
+    <div class="fx-card" id="fxCard"><div class="sw"><h3 id="fxT">Outdoor pool</h3><p id="fxD">Loungers, a covered terrace and clear water a few steps from reception.</p></div></div>
+  </div>
+</section>
+
+<section class="dining below" id="dining" aria-labelledby="dinH">
+  <div class="wrap">
+    <div class="din-head">
+      <div>
+        <h2 id="dinH" class="rv">Continental plates, <em>Nigerian soul.</em></h2>
+        <p class="rv">Grilled fish over open coals, pepper soup, pasta and pizza, served in the restaurant, at the bar or out by the pool.</p>
+        <div class="din-meta rv"><div><b>07:00 – 23:00</b>Restaurant &amp; bar, daily</div><div><b>In-room dining</b>Ask the front desk</div></div>
+      </div>
+      <a class="btn rv" href="https://wa.me/2349132791381?text=Hello%2C%20could%20you%20send%20me%20today%27s%20menu%3F" target="_blank" rel="noopener">Ask for the menu<span class="dock"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+    </div>
+    <div class="din-row">
+      <figure class="rv"><img src="img/food2-800.webp" srcset="img/food2-800.webp 800w, img/food2-1400.webp 1400w" sizes="(max-width:640px) 78vw, 32vw" width="1400" height="933" alt="Whole fish grilling over charcoal" loading="lazy" decoding="async"><figcaption><span>Dinner</span><b>Charcoal-grilled whole fish</b></figcaption></figure>
+      <figure class="rv"><img src="img/food1-800.webp" srcset="img/food1-800.webp 800w, img/food1-1400.webp 1400w" sizes="(max-width:640px) 78vw, 32vw" width="1400" height="933" alt="Spiced grilled fish with greens" loading="lazy" decoding="async"><figcaption><span>Lunch</span><b>Peppered fish with greens</b></figcaption></figure>
+      <figure class="rv"><img src="img/bar-800.webp" srcset="img/bar-800.webp 800w, img/bar-1400.webp 1400w" sizes="(max-width:640px) 78vw, 32vw" width="1400" height="903" alt="Restaurant table set with glasses and green napkins" loading="lazy" decoding="async" style="object-position:62% 50%"><figcaption><span>Breakfast · from 07:00</span><b>Breakfast in the restaurant</b></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="wrap plan below" aria-labelledby="plH">
+  <figure class="ph rv"><img src="img/roof-800.webp" width="800" height="575" alt="Rooftop lounge tables seen from above" loading="lazy" decoding="async"></figure>
+  <div class="copy">
+    <h2 id="plH" class="rv">Plan your stay in Festac</h2>
+    <p class="rv">Pick a room and your dates, and your request goes straight to the hotel on WhatsApp. The front desk is open 24 hours.</p>
+    <a class="btn dark rv" href="#book" data-focus-book>Check availability<span class="dock"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+  </div>
+  <figure class="ph rv"><img src="img/r/apt0-s.webp" width="560" height="365" alt="De Santiago Apartment living room" loading="lazy" decoding="async"></figure>
+</section>
+<section class="wrap founder below" aria-labelledby="fH">
+  <figure class="f-pic rv"><img src="img/founder-600.webp" width="600" height="1026" alt="Chief Obinna Ugozu, founder of De Santiago Milan, in traditional attire" loading="lazy" decoding="async"></figure>
+  <div class="copy">
+    <h2 id="fH" class="rv">Run by its founder, not by a chain.</h2>
+    <p class="rv">Chief Obinna Ugozu opened De Santiago Milan in 2016 and still runs it today. Decisions about your stay are made in the building, by people who know it.</p>
+    <div class="f-sign rv"><b>Chief Obinna Ugozu</b></div>
+    <dl class="f-facts rv"><div><dt>Role</dt><dd>Chairman &amp; CEO</dd></div><div><dt>Opened the hotel</dt><dd>2016</dd></div><div><dt>Traditional title</dt><dd>Igwe Ndede Na Alor</dd></div></dl>
+  </div>
+</section>
+
+<section class="wrap visit below" id="visit" aria-labelledby="vH">
+  <h2 id="vH" class="rv">Getting here</h2>
+  <div class="map-card rv">
+    <div id="map" role="region" aria-label="Map showing the hotel in Amuwo Odofin, Lagos"></div>
+    <div class="m-stage" aria-live="polite"><i></i><span id="mStage">Africa</span></div>
+    <div class="m-panel">
+      <address>New Festac Bridge Road, Festac Access Road,<br>Amuwo Odofin, Lagos</address>
+      <div class="m-far">
+        <button type="button" class="btn dark" id="farBtn">How far am I?<span class="dock"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
+        <div class="m-out" id="farOut">We'll ask your browser for your location once, only to work out the distance.</div>
+      </div>
+      <div class="contact-list">
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=6.4712371,3.3156485" target="_blank" rel="noopener">Directions in Google Maps <span>Open</span></a>
+        <a href="tel:+2349082932697">+234 908 293 2697 <span>Call</span></a>
+        <a href="https://wa.me/2349132791381" target="_blank" rel="noopener">+234 913 279 1381 <span>WhatsApp</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot" id="foot">
+  <div class="foot-bg"><img src="img/poolnight-1200.webp" width="1056" height="672" alt="" loading="lazy" decoding="async"></div>
+  <div class="wrap">
+    <div class="foot-cta">
+      <h2>Your room in Festac is <em>ready.</em></h2>
+      <div class="foot-act"><a class="btn" href="#book" data-focus-book>Check availability<span class="dock"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a><a class="chip" href="https://wa.me/2349132791381" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp the front desk</a></div>
+    </div>
+    <div class="foot-grid">
+      <div><a class="brand" href="#top"><img src="img/logo.webp" alt="" width="34" height="36" loading="lazy"><b>De Santiago Milan<span>Hotel &amp; Suites</span></b></a><p style="margin-top:16px">Independently owned in Festac Town, Lagos, since 2016.</p></div>
+      <div><h3>Stay</h3><ul><li><a href="#rooms">Rooms &amp; suites</a></li><li><a href="#facilities">Facilities</a></li><li><a href="#dining">Dining</a></li></ul></div>
+      <div><h3>Contact</h3><ul><li><a href="tel:+2349082932697">+234 908 293 2697</a></li><li><a href="https://wa.me/2349132791381" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="#visit">Directions</a></li></ul></div>
+      <div><h3>Hours</h3><ul><li>Front desk · 24 hours</li><li>Restaurant · 07:00–23:00</li><li>Check-in 14:00 · out 12:00</li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 De Santiago Milan Hotel &amp; Suites</span><span>Preview design · prices shown are “from” rates</span></div>
+  </div>
+  <div class="wordmark" aria-hidden="true"><span style="--i:0">S</span><span style="--i:1">a</span><span style="--i:2">n</span><span style="--i:3">t</span><span style="--i:4">i</span><span style="--i:5">a</span><span style="--i:6">g</span><span style="--i:7">o</span><span class="sp"></span><span style="--i:9">M</span><span style="--i:10">i</span><span style="--i:11">l</span><span style="--i:12">a</span><span style="--i:13">n</span></div>
+</footer>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const WA='2349132791381';
+const ROOMS=[
+  {id:'basic',name:'Milan Basic',price:65000,spec:'23 m² · up to 2 adults',img:'basic',w:1200,h:774,tag:'Best value'},
+  {id:'mini',name:'Mini Executive',price:75000,spec:'26 m² · 2 adults + 1 child',img:'exec2',w:1200,h:774},
+  {id:'exec',name:'Milan Executive',price:85000,spec:'28 m² · extra-long bed, work desk',img:'exec',w:1200,h:774},
+  {id:'super',name:'Super Executive',price:95000,spec:'Seating area · 2 adults + 1 child',img:'super',w:900,h:646,single:true},
+  {id:'suite',name:'Santiago Suites',price:110000,spec:'Suite with separate lounge',img:'suite',w:1200,h:774},
+  {id:'apt',name:'De Santiago Apartment',price:190000,spec:'Two bedrooms · living &amp; dining',img:'apt',w:1200,h:774,tag:'Families'}
+];
+const GAL={basic:[[1400,912],[1116,727],[930,606],[930,606],[1116,819]],mini:[[1400,912],[952,621],[1400,913]],exec:[[1400,912],[930,606],[930,606],[930,682]],super:[[870,637],[930,910]],suite:[[1400,912],[930,682],[930,606],[1116,727]],apt:[[1400,912],[930,606],[930,606],[1116,727],[952,620]]};
+const naira=n=>'₦'+n.toLocaleString('en-NG');
+const state={start:null,end:null,adults:2,kids:0,room:null};
+
+/* ---- toasts ---- */
+function toast(msg,icon='✓'){
+  const t=document.createElement('div');t.className='toast';
+  const i=document.createElement('i');i.textContent=icon;const s=document.createElement('span');s.textContent=msg;
+  t.append(i,s);$('#toasts').append(t);
+  setTimeout(()=>{t.classList.add('out');t.addEventListener('animationend',()=>t.remove(),{once:true});setTimeout(()=>t.remove(),600)},3200);
+}
+
+/* ---- intro: expanding hero ---- */
+const go=()=>document.body.classList.add('ready');
+if(RM) go(); else {
+  const img=$('#heroImg');
+  const start=()=>requestAnimationFrame(()=>requestAnimationFrame(go));
+  if(img.complete&&img.naturalWidth) start(); else {img.addEventListener('load',start,{once:true});img.addEventListener('error',start,{once:true});}
+  setTimeout(go,900); // never hold content back for slow networks
+}
+
+/* ---- nav ---- */
+const nav=$('#nav');
+const onScroll=()=>nav.classList.toggle('solid',scrollY>innerHeight*.35);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* drawer with focus trap */
+const drawer=$('#drawer'),menuBtn=$('#menuBtn');let lastFocus;
+const dImgs=$$('.d-pic img');let dpi=0,dpt;
+function dShow(i){if(i===dpi)return;dImgs[dpi].classList.remove('on');dpi=i;dImgs[i].classList.add('on')}
+function dCycle(on){clearInterval(dpt);if(on&&!RM)dpt=setInterval(()=>dShow((dpi+1)%dImgs.length),3800)}
+const dLoad=()=>dImgs.forEach(i=>{if(i.dataset.src){i.src=i.dataset.src;delete i.dataset.src}});
+['pointerenter','focus','pointerdown'].forEach(ev=>menuBtn.addEventListener(ev,dLoad,{once:true}));
+[...drawer.querySelectorAll('nav a')].forEach((a,i)=>{const m=[1,0,2,3][i];['pointerenter','focus'].forEach(ev=>a.addEventListener(ev,()=>{dCycle(false);dShow(m)}))});
+function setDrawer(open){dLoad();dCycle(open);
+  drawer.classList.toggle('open',open);drawer.setAttribute('aria-hidden',!open);menuBtn.setAttribute('aria-expanded',open);
+  document.documentElement.style.overflow=open?'hidden':'';
+  if(open){lastFocus=document.activeElement;setTimeout(()=>drawer.querySelector('.close').focus(),60)} else lastFocus&&lastFocus.focus();
+}
+menuBtn.addEventListener('click',()=>setDrawer(true));
+drawer.addEventListener('click',e=>{if(e.target.closest('[data-close]'))setDrawer(false)});
+drawer.addEventListener('keydown',e=>{
+  if(e.key==='Escape')return setDrawer(false);
+  if(e.key!=='Tab')return;const f=[...drawer.querySelectorAll('button,a')];const a=f[0],z=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
+});
+
+/* ---- popovers ---- */
+const pops={fDates:'#popCal',fGuests:'#popGuests',fRoom:'#popRoom'};let openId=null;
+function closePop(){if(!openId)return;$(pops[openId]).classList.remove('open');$('#'+openId).setAttribute('aria-expanded','false');openId=null}
+function openPop(id){
+  if(openId===id)return closePop();closePop();openId=id;const f=$('#'+id),p=$(pops[id]);
+  if(innerWidth>640&&id!=='fRoom'){const fr=f.getBoundingClientRect(),br=$('#book').getBoundingClientRect();p.style.left=Math.min(fr.left-br.left,br.width-p.offsetWidth)+'px'}
+  p.classList.add('open');f.setAttribute('aria-expanded','true');f.classList.remove('err');
+  if(id==='fRoom'){const c=$('.pr-card.sel');prT.scrollLeft=c?c.offsetLeft-12:0;setTimeout(()=>(c||prT.querySelector('.pr-card')).focus({preventScroll:true}),60)}
+}
+Object.keys(pops).forEach(id=>$('#'+id).addEventListener('click',()=>openPop(id)));
+document.addEventListener('pointerdown',e=>{if(openId&&!e.target.closest('.pop,.field,.lb'))closePop()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openId){const id=openId;closePop();$('#'+id).focus()}});
+
+/* ---- calendar (range) ---- */
+const today=new Date();today.setHours(0,0,0,0);
+let view=new Date(today.getFullYear(),today.getMonth(),1);
+const fmt=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+function renderCal(){
+  $('#calMonth').textContent=view.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+  $('#calPrev').disabled=view<=new Date(today.getFullYear(),today.getMonth(),1);
+  const g=$('#calGrid');g.textContent='';
+  ['Mo','Tu','We','Th','Fr','Sa','Su'].forEach(d=>{const s=document.createElement('span');s.className='dow';s.textContent=d;g.append(s)});
+  const off=(view.getDay()+6)%7;for(let i=0;i<off;i++)g.append(document.createElement('span'));
+  const days=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+  for(let n=1;n<=days;n++){
+    const d=new Date(view.getFullYear(),view.getMonth(),n),b=document.createElement('button');
+    b.type='button';b.className='day';b.textContent=n;b.setAttribute('aria-label',d.toDateString());
+    const t=+d;if(d<today||(state.start&&!state.end&&d<state.start))b.disabled=true;
+    if(+today===t)b.classList.add('today');
+    if(state.start&&t===+state.start)b.classList.add('start');
+    if(state.end&&t===+state.end)b.classList.add('end');
+    if(state.start&&state.end&&t>+state.start&&t<+state.end)b.classList.add('in');
+    b.addEventListener('click',()=>pickDay(d));g.append(b);
+  }
+}
+function pickDay(d){
+  if(!state.start||state.end){state.start=d;state.end=null;$('#calHint').textContent='Now pick your check-out day'}
+  else if(+d===+state.start){return}
+  else{state.end=d;const n=Math.round((state.end-state.start)/864e5);$('#calHint').textContent=n+(n>1?' nights':' night')}
+  updateDates();renderCal();
+  if(state.end)setTimeout(()=>openPop('fGuests'),260);
+}
+function updateDates(){
+  $('#vDates').textContent=state.start?(fmt(state.start)+' – '+(state.end?fmt(state.end):'…')):'Add dates';
+}
+$('#calPrev').addEventListener('click',()=>{view.setMonth(view.getMonth()-1);renderCal()});
+$('#calNext').addEventListener('click',()=>{view.setMonth(view.getMonth()+1);renderCal()});
+$('#calClear').addEventListener('click',()=>{state.start=state.end=null;$('#calHint').textContent='Pick your check-in day';updateDates();renderCal()});
+renderCal();
+
+/* ---- guests ---- */
+const LIM={adults:[1,8],kids:[0,6]};
+function updateGuests(){
+  $('#oAdults').textContent=state.adults;$('#oKids').textContent=state.kids;
+  $('#vGuests').textContent=state.adults+(state.adults>1?' adults':' adult')+(state.kids?', '+state.kids+(state.kids>1?' children':' child'):'');
+  $$('[data-step]').forEach(b=>{const[k,v]=b.dataset.step.split(':');const n=state[k]+ +v;b.disabled=n<LIM[k][0]||n>LIM[k][1]});
+}
+$$('[data-step]').forEach(b=>b.addEventListener('click',()=>{const[k,v]=b.dataset.step.split(':');state[k]=Math.min(LIM[k][1],Math.max(LIM[k][0],state[k]+ +v));updateGuests()}));
+updateGuests();
+
+/* ---- shared drag-to-scroll (mouse/pen; touch scrolls natively) ---- */
+function dragScroll(el){let down=false,sx=0,sl=0,v=0,lx=0,lt=0,moved=false,raf;
+  el.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.button!==0)return;down=true;moved=false;sx=lx=e.clientX;sl=el.scrollLeft;v=0;lt=performance.now();cancelAnimationFrame(raf)});
+  addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;if(Math.abs(dx)>5&&!moved){moved=true;el.classList.add('dragging')}if(!moved)return;el.scrollLeft=sl-dx;const t=performance.now();v=(e.clientX-lx)/Math.max(1,t-lt);lx=e.clientX;lt=t});
+  addEventListener('pointerup',()=>{if(!down)return;down=false;if(!moved)return;let vel=-v*16;const step=()=>{el.scrollLeft+=vel;vel*=.9;if(Math.abs(vel)>.5)raf=requestAnimationFrame(step);else el.classList.remove('dragging')};RM?el.classList.remove('dragging'):step()});
+  el.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
+}
+
+/* ---- room picker (swipe cards with photos) ---- */
+const prT=$('#prTrack');
+ROOMS.forEach(r=>{const n=GAL[r.id].length;const a=document.createElement('button');a.type='button';a.className='pr-card';a.dataset.id=r.id;a.setAttribute('aria-label',`${r.name}, from ${naira(r.price)} a night. View ${n} photos`);
+  a.innerHTML=`<img src="img/r/${r.id}0-s.webp" width="560" height="365" alt="" loading="lazy" decoding="async" draggable="false">
+  <span class="pr-tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5l3.2 3L13 4.5"/></svg> Selected</span><span class="pr-count"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.5" y="3" width="13" height="10" rx="2"/><circle cx="6" cy="7" r="1.4"/><path d="M14.5 11l-4-4-6 6"/></svg>${n}</span>
+  <span class="pr-info"><span><span class="nm">${r.name}</span><small>${r.spec}</small></span><span class="pr-price"><b>${naira(r.price)}</b><small>per night</small></span></span>`;prT.append(a)});
+prT.addEventListener('click',e=>{const c=e.target.closest('.pr-card');if(c)openLB(c.dataset.id,c)});
+dragScroll(prT);
+const prStep=()=>prT.querySelector('.pr-card').offsetWidth+12;
+prT.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();prT.scrollBy({left:prStep(),behavior:'smooth'})}if(e.key==='ArrowLeft'){e.preventDefault();prT.scrollBy({left:-prStep(),behavior:'smooth'})}});
+function setRoom(id){
+  state.room=id||null;const r=ROOMS.find(x=>x.id===id);$('#vRoom').textContent=r?r.name:'Choose a room';
+  $$('.pr-card').forEach(c=>{const on=c.dataset.id===state.room;c.classList.toggle('sel',on);c.setAttribute('aria-pressed',String(on))});
+}
+function chooseRoom(id){
+  setRoom(id);closePop();const r=ROOMS.find(x=>x.id===id);
+  if(state.start&&state.end)return toast(r.name+' selected');
+  toast(r.name+' selected. Now pick your dates.');setTimeout(()=>openPop('fDates'),RM?0:280);
+}
+
+/* ---- full-screen room gallery ---- */
+const lb=$('#lb'),lbT=$('#lbTrack');let lbRoom=null,lbFrom=null;
+function openLB(id,from){
+  const r=ROOMS.find(x=>x.id===id),g=GAL[id];lbRoom=r;lbFrom=from;
+  $('#lbName').textContent=r.name;$('#lbPrice').textContent='from '+naira(r.price)+' / night';$('#lbSpec').innerHTML=r.spec;
+  lbT.textContent='';$('#lbDots').textContent='';
+  g.forEach(([w,h],i)=>{const f=document.createElement('figure');f.innerHTML=`<img src="img/r/${id}${i}-l.webp" width="${w}" height="${h}" alt="${r.name}, photo ${i+1} of ${g.length}" decoding="async" draggable="false"${i?' loading="lazy"':''}>`;lbT.append(f);$('#lbDots').append(document.createElement('i'))});
+  $('#lbDots').hidden=g.length<2;
+  lb.classList.add('open');lb.setAttribute('aria-hidden','false');document.documentElement.style.overflow='hidden';
+  lbT.scrollLeft=0;lbUpd();setTimeout(()=>$('#lbClose').focus(),40);
+}
+function closeLB(){lb.classList.remove('open');lb.setAttribute('aria-hidden','true');if(!drawer.classList.contains('open'))document.documentElement.style.overflow='';lbFrom&&lbFrom.focus({preventScroll:true})}
+const lbIdx=()=>Math.round(lbT.scrollLeft/Math.max(1,lbT.clientWidth));
+function lbUpd(){const i=lbIdx(),n=lbT.children.length;$('#lbCount').textContent=n>1?`Photo ${i+1} of ${n} · swipe for more`:'1 photo';[...$('#lbDots').children].forEach((d,j)=>d.classList.toggle('on',j===i));$('#lbPrev').disabled=i<=0;$('#lbNext').disabled=i>=n-1}
+lbT.addEventListener('scroll',()=>requestAnimationFrame(lbUpd),{passive:true});
+const lbGo=d=>lbT.scrollTo({left:(lbIdx()+d)*lbT.clientWidth,behavior:RM?'auto':'smooth'});
+dragScroll(lbT);
+$('#lbPrev').addEventListener('click',()=>lbGo(-1));$('#lbNext').addEventListener('click',()=>lbGo(1));$('#lbClose').addEventListener('click',closeLB);
+$('#lbPick').addEventListener('click',()=>{const id=lbRoom.id,inHero=!!(lbFrom&&lbFrom.closest('#book'));closeLB();if(inHero)return chooseRoom(id);scrollTo({top:0,behavior:RM?'auto':'smooth'});setTimeout(()=>chooseRoom(id),RM?0:650)});
+lb.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){e.stopPropagation();closeLB()}
+  else if(e.key==='ArrowRight'){e.preventDefault();lbGo(1)}else if(e.key==='ArrowLeft'){e.preventDefault();lbGo(-1)}
+  else if(e.key==='Tab'){const f=[...lb.querySelectorAll('button:not(:disabled)')].filter(b=>b.offsetParent);const a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
+});
+addEventListener('resize',()=>{if(lb.classList.contains('open'))lbT.scrollLeft=lbIdx()*lbT.clientWidth});
+
+/* ---- submit → WhatsApp ---- */
+$('#book').addEventListener('submit',e=>{
+  e.preventDefault();closePop();
+  const need=(id,msg)=>{const f=$('#'+id);f.classList.remove('err');void f.offsetWidth;f.classList.add('err');toast(msg,'!');openPop(id)};
+  if(!state.room)return need('fRoom','Choose a room first');
+  if(!state.start||!state.end)return need('fDates','Choose your check-in and check-out dates');
+  const r=ROOMS.find(x=>x.id===state.room),n=Math.round((state.end-state.start)/864e5);
+  const msg=`Hello De Santiago Milan, I'd like to check availability:\n• Check in: ${state.start.toDateString()}\n• Check out: ${state.end.toDateString()} (${n} night${n>1?'s':''})\n• Guests: ${$('#vGuests').textContent}\n• Room: ${r.name} (from ${naira(r.price)}/night)`;
+  const btn=$('#checkBtn');btn.setAttribute('aria-busy','true');
+  toast('Opening WhatsApp with your request…');
+  setTimeout(()=>{btn.removeAttribute('aria-busy');window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg),'_blank','noopener')},450);
+});
+$$('[data-focus-book]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:RM?'auto':'smooth'});setTimeout(()=>openPop(state.room?'fDates':'fRoom'),RM?0:650)}));
+
+/* ---- rooms carousel ---- */
+const track=$('#track');
+ROOMS.forEach(r=>{
+  const a=document.createElement('article');a.className='room';a.dataset.id=r.id;const g=GAL[r.id];
+  a.innerHTML=`<figure><img src="img/r/${r.id}0-s.webp" srcset="img/r/${r.id}0-s.webp 560w, img/r/${r.id}0-l.webp ${g[0][0]}w" sizes="(max-width:640px) 84vw, 31vw" width="${g[0][0]}" height="${g[0][1]}" alt="${r.name}" loading="lazy" decoding="async" draggable="false">
+  <span class="ptab"><b>${naira(r.price)}</b> / night</span>
+  <button type="button" class="vp" aria-label="View ${g.length} photos of ${r.name}"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg> View photos</button>${r.tag?`<span class="tag">${r.tag}</span>`:''}</figure>
+  <div class="room-meta"><span>${r.spec}</span><h3>${r.name}</h3></div>`;
+  track.append(a);
+});
+track.addEventListener('click',e=>{const fig=e.target.closest('.room figure');if(fig)openLB(fig.closest('.room').dataset.id,fig.querySelector('.vp'))});
+dragScroll(track);
+const cardStep=()=>track.querySelector('.room').offsetWidth+20;
+$('#prevR').addEventListener('click',()=>track.scrollBy({left:-cardStep(),behavior:'smooth'}));
+$('#nextR').addEventListener('click',()=>track.scrollBy({left:cardStep(),behavior:'smooth'}));
+track.addEventListener('keydown',e=>{if(e.target!==track)return;if(e.key==='ArrowRight')track.scrollBy({left:cardStep(),behavior:'smooth'});if(e.key==='ArrowLeft')track.scrollBy({left:-cardStep(),behavior:'smooth'})});
+const prog=$('#prog');const upd=()=>{const m=track.scrollWidth-track.clientWidth;const vis=track.clientWidth/track.scrollWidth;prog.style.width=(vis*100)+'%';prog.style.transform=`translateX(${m?(track.scrollLeft/m)*((1-vis)/vis)*100:0}%)`};
+track.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+
+/* ---- three steps: hover/tap a column, auto-advances until touched ---- */
+(()=>{const panel=$('#stPanel'),cols=[...panel.querySelectorAll('.st')],pics=[...panel.querySelectorAll('img')];let cur=0,timer,user=false;
+  const set=i=>{cur=i;cols.forEach((c,j)=>c.setAttribute('aria-pressed',String(j===i)));pics.forEach((p,j)=>p.classList.toggle('on',j===i))};
+  cols.forEach((c,i)=>{c.addEventListener('click',()=>{user=true;clearInterval(timer);set(i)});c.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){user=true;clearInterval(timer);set(i)}});c.addEventListener('focus',()=>set(i))});
+  if(!RM)new IntersectionObserver(([e])=>{clearInterval(timer);if(e.isIntersecting&&!user)timer=setInterval(()=>set((cur+1)%cols.length),4500)},{threshold:.4}).observe(panel);
+})();
+
+/* ---- facilities switcher ---- */
+(()=>{const tabs=$$('[data-fx]'),card=$('#fxCard'),D=[...tabs].map(t=>t.textContent);
+  const TXT=['Loungers, a covered terrace and clear water a few steps from reception.', 'Open-air tables above Festac for an evening drink or a long lunch.', 'A tiled steam room and treatment space for slow afternoons.', 'Spin bikes and weights, a lift ride from your room.', 'Weddings, launches and boardroom days, dressed to your brief.', 'Gilded seating beside the front desk, which never closes.'];let cur=0;
+  const set=i=>{if(i===cur)return;cur=i;tabs.forEach((t,j)=>{t.setAttribute('aria-selected',String(j===i));t.tabIndex=j===i?0:-1});
+    $$('.fx-pane').forEach(p=>[...p.children].forEach((im,j)=>im.classList.toggle('on',j===i)));
+    card.classList.add('swap');setTimeout(()=>{$('#fxT').textContent=D[i];$('#fxD').textContent=TXT[i];card.classList.remove('swap')},RM?0:220)};
+  tabs.forEach((t,i)=>{t.tabIndex=i?-1:0;t.addEventListener('click',()=>set(i));t.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!k)return;e.preventDefault();const n=(cur+k+tabs.length)%tabs.length;set(n);tabs[n].focus();tabs[n].scrollIntoView({block:'nearest',inline:'nearest'})})});
+})();
+
+/* ---- map: fly Africa -> Nigeria -> Lagos -> hotel, then distance on request ---- */
+(()=>{const el=$('#map');if(!el)return;const HOTEL=[6.4712371,3.3156485];let map,pin,you,route,booted=false;
+  const stage=$('#mStage'),out=$('#farOut'),btn=$('#farBtn');
+  const css=h=>new Promise(r=>{const l=document.createElement('link');l.rel='stylesheet';l.href=h;l.onload=r;document.head.append(l)});
+  const js=h=>new Promise((r,j)=>{const s=document.createElement('script');s.src=h;s.onload=r;s.onerror=j;document.head.append(s)});
+  const boot=async()=>{if(booted)return;booted=true;
+    try{await Promise.all([css('https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'),js('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js')])}catch(e){stage.textContent='Map unavailable';return}
+    map=L.map(el,{zoomControl:false,scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false,attributionControl:true,zoomSnap:.25}).setView(RM?HOTEL:[3,17],RM?16:3);
+    L.control.zoom({position:'bottomright'}).addTo(map);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+    pin=L.marker(HOTEL,{icon:L.divIcon({className:'',html:'<span class="pin"><i></i><b>De Santiago Milan</b></span>',iconSize:[0,0]}),keyboard:false}).addTo(map);
+    const show=()=>{stage.textContent='Amuwo Odofin, Lagos';pin.getElement().querySelector('.pin').classList.add('show')};
+    if(RM)return show();
+    const legs=[['Nigeria',[9.1,8.3],6,1.8],['Lagos',[6.52,3.37],10,1.9],['Festac',HOTEL,16,2.2]];
+    const next=i=>{if(i>=legs.length)return show();const [n,c,z,d]=legs[i];stage.textContent=n;map.flyTo(c,z,{duration:d});map.once('moveend',()=>setTimeout(()=>next(i+1),350))};
+    setTimeout(()=>next(0),700);
+  };
+  new IntersectionObserver(([e],o)=>{if(e.isIntersecting){o.disconnect();boot()}},{threshold:.3}).observe(el);
+  const km=(a,b)=>{const R=6371,r=x=>x*Math.PI/180,dl=r(b[0]-a[0]),dn=r(b[1]-a[1]);const h=Math.sin(dl/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+  const fmt=k=>k<1?Math.round(k*1000)+' m':(k<100?k.toFixed(1):Math.round(k).toLocaleString())+' km';
+  const mins=s=>{const m=Math.round(s/60);return m<60?m+' min':Math.floor(m/60)+' h '+(m%60)+' min'};
+  btn.addEventListener('click',()=>{
+    if(!navigator.geolocation){out.textContent='Your browser cannot share its location. Use Google Maps directions below.';return}
+    btn.disabled=true;out.innerHTML='Finding you…';boot();
+    navigator.geolocation.getCurrentPosition(async pos=>{
+      const me=[pos.coords.latitude,pos.coords.longitude],straight=km(me,HOTEL);
+      const waitMap=()=>new Promise(r=>{const t=()=>map?r():setTimeout(t,100);t()});await waitMap();
+      you&&you.remove();route&&route.remove();
+      you=L.marker(me,{icon:L.divIcon({className:'',html:'<span class="pin you"><i></i></span>',iconSize:[0,0]})}).addTo(map);
+      out.innerHTML=`<b>${fmt(straight)} away</b>in a straight line`;
+      if(straight<400){try{
+        const r=await fetch(`https://router.project-osrm.org/route/v1/driving/${me[1]},${me[0]};${HOTEL[1]},${HOTEL[0]}?overview=full&geometries=geojson`).then(x=>x.json());
+        const rt=r.routes&&r.routes[0];
+        if(rt){route=L.polyline(rt.geometry.coordinates.map(c=>[c[1],c[0]]),{color:'#0c121c',weight:4,opacity:.85}).addTo(map);
+          out.innerHTML=`<b>${fmt(rt.distance/1000)} by road</b>about ${mins(rt.duration)} by car, without traffic`}
+      }catch(e){}}
+      map.flyToBounds(route?route.getBounds():L.latLngBounds([me,HOTEL]),{padding:[60,60],duration:RM?0:1.6,maxZoom:15});
+      stage.textContent='You and the hotel';btn.disabled=false;
+    },err=>{btn.disabled=false;out.textContent=err.code===1?'Location is turned off for this site. Use Google Maps directions below.':'We could not find your location. Use Google Maps directions below.'},{enableHighAccuracy:false,timeout:10000,maximumAge:300000});
+  });
+})();
+
+/* ---- reveals, count-up, footer light ---- */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;en.target.classList.add('in');io.unobserve(en.target)}),{rootMargin:'0px 0px -8% 0px'});
+$$('.rv,.in-c').forEach(el=>io.observe(el));
+const cio=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting||RM)return;cio.disconnect();
+  $$('[data-count]').forEach(el=>{const to=+el.dataset.count,from=+(el.dataset.from||0),t0=performance.now();const tick=t=>{const p=Math.min(1,(t-t0)/1200),e=1-Math.pow(1-p,3);el.textContent=Math.round(from+(to-from)*e);if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)})}),{threshold:.5});
+cio.observe($('#stats'));
+new IntersectionObserver(es=>es.forEach(en=>en.isIntersecting&&$('#foot').classList.add('lit')),{threshold:.2}).observe($('#foot'));
+})();
+</script>
+</body>
+</html>
